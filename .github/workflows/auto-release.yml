@@ -61,14 +61,13 @@ jobs:
       - name: Package extension into ZIP
         if: steps.check_version.outputs.is_new == 'true'
         run: |
-          cd dist
-          zip -r ../chrome-extension-${{ steps.check_version.outputs.tag }}.zip ./*
+          cd .output/chrome-mv3
+          zip -r ../../chrome-extension-${{ steps.check_version.outputs.tag }}.zip ./*
 
       - name: Create Tag and GitHub Release
         if: steps.check_version.outputs.is_new == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          # 指定 tag_name 后，action-gh-release 会自动帮你创建并推送该 Git Tag
           tag_name: ${{ steps.check_version.outputs.tag }}
           name: Release ${{ steps.check_version.outputs.tag }}
           files: chrome-extension-${{ steps.check_version.outputs.tag }}.zip
